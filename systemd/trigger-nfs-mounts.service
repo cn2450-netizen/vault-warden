@@ -1,0 +1,17 @@
+[Unit]
+Description=Trigger NFS automounts before Docker starts
+DefaultDependencies=no
+After=network-online.target
+Wants=network-online.target
+Before=docker.service
+
+[Service]
+Type=oneshot
+# Adjust the paths below to whatever NFS automounts your containers depend on.
+# This host also runs Plex and Immich, so all three are listed.
+ExecStart=/bin/sh -c 'ls /mnt/plex /mnt/immich /mnt/vaultwarden >/dev/null 2>&1 || true'
+RemainAfterExit=yes
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

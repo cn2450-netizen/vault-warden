@@ -1,0 +1,16 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    env_file:
+      - .env
+    volumes:
+      # SQLite DB + RSA keys stay on local disk — avoids NFS locking risk
+      # for the database (same reasoning as Plex's config and Immich's Postgres).
+      - /opt/vaultwarden/data:/data
+      # Attachments/sends are just file blobs, no locking concern — NFS is fine.
+      - /mnt/vaultwarden/attachments:/data/attachments
+      - /mnt/vaultwarden/sends:/data/sends
+    ports:
+      - '8080:80'
+    restart: unless-stopped

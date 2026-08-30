@@ -1,0 +1,10 @@
+# Add this line to /etc/fstab on the Docker host.
+# Replace <NAS_IP> with your NAS's address.
+#
+# x-systemd.automount + idle-timeout=0 avoids a boot-time race where the
+# mount isn't ready before Docker tries to use it. See the sibling `plex`
+# repo's README ("NFS mount reliability" section) for the full explanation —
+# the same host serves Plex, Immich, and Vaultwarden, and this fix applies
+# to all of them.
+
+<NAS_IP>:/mnt/Share/vaultwarden  /mnt/vaultwarden  nfs  defaults,_netdev,noatime,x-systemd.automount,x-systemd.mount-timeout=30,x-systemd.idle-timeout=0  0  0
